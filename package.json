@@ -1,0 +1,46 @@
+{
+  "name": "personal-finance-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal finance app with double-entry accounting, local SQLite and demo data.",
+  "scripts": {
+    "dev": "node scripts/dataset.mjs real next dev",
+    "dev:demo": "node scripts/dataset.mjs demo next dev -p 3001",
+    "build": "next build",
+    "start": "node scripts/dataset.mjs real next start",
+    "start:lan": "node scripts/dataset.mjs real next start -H 0.0.0.0",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/server/db/migrate-cli.ts",
+    "seed:demo": "tsx src/server/seed/seed-demo-cli.ts",
+    "setup": "npm run db:migrate && npm run seed:demo",
+    "backup": "tsx src/server/db/backup-cli.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "better-sqlite3": "13.0.3",
+    "drizzle-orm": "0.45.4",
+    "lucide-react": "1.70.0",
+    "next": "16.4.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "3.10.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/better-sqlite3": "9.6.0",
+    "@types/node": "26.6.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "drizzle-kit": "0.31.11",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "5.1.0"
+  }
+}
