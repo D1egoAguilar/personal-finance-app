@@ -1,0 +1,14 @@
+# Nunca dentro de la imagen: datos, documentos personales, dependencias locales
+data
+node_modules
+.next
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.tsbuildinfo
+tests
+docs
+.git
+.env*
+.docker
